@@ -1,0 +1,82 @@
+{
+  "name": "Small Hand-Traceable Sample (6 Parcels, 6 Nodes)",
+  "vehicle_capacity": 12,
+  "depot": "Depot",
+  "directed": false,
+  "nodes": {
+    "Depot": [10, 50],
+    "HubA": [36, 50],
+    "C1": [30, 82],
+    "C2": [62, 78],
+    "C3": [86, 48],
+    "C4": [56, 16]
+  },
+  "edges": [
+    ["Depot", "C1", 5.0],
+    ["Depot", "HubA", 3.0],
+    ["Depot", "C4", 8.0],
+    ["HubA", "C1", 3.5],
+    ["HubA", "C2", 3.0],
+    ["HubA", "C3", 6.5],
+    ["HubA", "C4", 4.0],
+    ["C1", "C2", 4.5],
+    ["C2", "C3", 4.0],
+    ["C3", "C4", 5.0]
+  ],
+  "parcels": [
+    {
+      "parcel_id": "P01",
+      "destination": "C1",
+      "weight": 7,
+      "value": 41,
+      "priority": 3,
+      "deadline": 180,
+      "description": "Industrial Bulk Box"
+    },
+    {
+      "parcel_id": "P02",
+      "destination": "C1",
+      "weight": 4,
+      "value": 23,
+      "priority": 1,
+      "deadline": 45,
+      "description": "Emergency Medical Kit"
+    },
+    {
+      "parcel_id": "P03",
+      "destination": "C2",
+      "weight": 4,
+      "value": 23,
+      "priority": 1,
+      "deadline": 60,
+      "description": "Diagnostic Lab Sample"
+    },
+    {
+      "parcel_id": "P04",
+      "destination": "C3",
+      "weight": 2,
+      "value": 11,
+      "priority": 2,
+      "deadline": 90,
+      "description": "Legal Contract Envelope"
+    },
+    {
+      "parcel_id": "P05",
+      "destination": "C4",
+      "weight": 2,
+      "value": 11,
+      "priority": 2,
+      "deadline": 105,
+      "description": "Pharmacy Cold Pack"
+    },
+    {
+      "parcel_id": "P06",
+      "destination": "C3",
+      "weight": 5,
+      "value": 20,
+      "priority": 3,
+      "deadline": 210,
+      "description": "Office Stationery Crate"
+    }
+  ]
+}

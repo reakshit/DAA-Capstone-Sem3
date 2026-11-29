@@ -1,0 +1,62 @@
+==================================================================================
+MINI-COURIER PLANNER | Gurugram City Delivery Network (20 Parcels, 10 Nodes) | Capacity: 32 kg | Depot: Hub_SohnaRd
+==================================================================================
+
+--- Phase 2A: Sorted Parcel Manifest (Merge Sort, O(n log n)) ---
+ID    Dest         Priority     Deadline    Wt   Val  Val/Wt  Item
+----------------------------------------------------------------------------------
+P20   PalamVihar   1 (Express)    40 min     2    20   10.00  Lab Sample Vial
+P01   CyberCity    1 (Express)    45 min     4    46   11.50  Server Backup Drive
+P10   CyberCity    1 (Express)    50 min     2    25   12.50  Financial Audit Pack
+P16   GolfCourse   1 (Express)    55 min     3    31   10.33  Medical Cold Pack
+P03   MG_Road      1 (Express)    60 min     5    50   10.00  Hospital Reagents
+P02   Sector14     1 (Express)    60 min     3    34   11.33  Passport Express
+P04   GolfCourse   2 (High)       90 min     6    54    9.00  Architectural Models
+P05   UdyogVihar   2 (High)       90 min     4    38    9.50  PCB Prototypes
+P18   Sector14     2 (High)      100 min     4    35    8.75  Legal File Box
+P13   MG_Road      2 (High)      105 min     2    19    9.50  Optical Lenses
+P19   CyberCity    2 (High)      110 min     6    49    8.17  Network Switch
+P06   Sector56     2 (High)      120 min     5    41    8.20  Retail Inventory
+P08   HeroHonda    2 (High)      120 min     3    24    8.00  CNC Tooling Bit
+P07   PalamVihar   2 (High)      135 min     7    52    7.43  Home Appliance
+P09   Badshahpur   3 (Standard)  180 min     4    28    7.00  Agri Sensors
+P11   Sector56     3 (Standard)  210 min     3    22    7.33  Bookstore Shipment
+P17   HeroHonda    3 (Standard)  225 min     5    37    7.40  Auto Spare Kit
+P12   PalamVihar   3 (Standard)  240 min     8    44    5.50  Printer Toner Bulk
+P14   Badshahpur   3 (Standard)  240 min     6    33    5.50  Packaging Rolls
+P15   UdyogVihar   3 (Standard)  270 min     9    55    6.11  Industrial Motor
+
+--- Phase 2C: Packing Plan Result ---
+Selected (9): P20, P01, P10, P16, P03, P02, P04, P05, P08
+Deferred (11): P18, P13, P19, P06, P07, P09, P11, P17, P12, P14, P15
+Total Weight: 32/32 kg (100.0% full) | Total Value: 322
+Greedy Ratio Baseline: 31 kg, value=317 (DP gain: +5)
+
+--- Phase 3A: Individual Shortest Paths from Depot (Dijkstra) ---
+Node          Packed?      Dist  Shortest Road Path
+------------------------------------------------------------------------
+Badshahpur    no        4.50 km  Hub_SohnaRd -> Badshahpur
+CyberCity     YES      12.50 km  Hub_SohnaRd -> Sector14 -> MG_Road -> CyberCity
+GolfCourse    YES       7.80 km  Hub_SohnaRd -> GolfCourse
+HeroHonda     YES       4.20 km  Hub_SohnaRd -> HeroHonda
+MG_Road       YES       9.10 km  Hub_SohnaRd -> Sector14 -> MG_Road
+PalamVihar    YES      11.30 km  Hub_SohnaRd -> Sector14 -> PalamVihar
+Sector14      YES       5.50 km  Hub_SohnaRd -> Sector14
+Sector56      no        6.40 km  Hub_SohnaRd -> Sector56
+UdyogVihar    YES      13.20 km  Hub_SohnaRd -> Sector14 -> MG_Road -> UdyogVihar
+
+--- Phase 3B: Delivery Route (Nearest-Neighbor TSP Approximation) ---
+Leg 1: Hub_SohnaRd -> HeroHonda (4.20 km) via [Hub_SohnaRd -> HeroHonda]
+Leg 2: HeroHonda -> Sector14 (4.00 km) via [HeroHonda -> Sector14]
+Leg 3: Sector14 -> MG_Road (3.60 km) via [Sector14 -> MG_Road]
+Leg 4: MG_Road -> CyberCity (3.40 km) via [MG_Road -> CyberCity]
+Leg 5: CyberCity -> UdyogVihar (2.90 km) via [CyberCity -> UdyogVihar]
+Leg 6: UdyogVihar -> PalamVihar (5.00 km) via [UdyogVihar -> PalamVihar]
+Leg 7: PalamVihar -> GolfCourse (13.20 km) via [PalamVihar -> UdyogVihar -> CyberCity -> GolfCourse]
+Leg 8: GolfCourse -> Hub_SohnaRd (7.80 km) via [GolfCourse -> Hub_SohnaRd]
+Stop Visit Order: Hub_SohnaRd -> HeroHonda -> Sector14 -> MG_Road -> CyberCity -> UdyogVihar -> PalamVihar -> GolfCourse -> Hub_SohnaRd
+Full Road Route:  Hub_SohnaRd -> HeroHonda -> Sector14 -> MG_Road -> CyberCity -> UdyogVihar -> PalamVihar -> UdyogVihar -> CyberCity -> GolfCourse -> Hub_SohnaRd
+Total Distance:   44.10 km
+
+--- Phase 4: Step Runtimes ---
+Merge Sort: 0.0334 ms | 0/1 Knapsack DP: 0.0666 ms | Dijkstra + NN-TSP: 0.0877 ms | Total: 0.3085 ms
